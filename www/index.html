@@ -1,0 +1,617 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="black">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>WEREWOLF MAFIA</title>
+<meta name="theme-color" content="#000000">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Werewolf Mafia">
+<meta name="description" content="Werewolf and Mafia moderator for the classroom">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<style>
+:root{--accent:#10b981;--bg:#000;--fg:#f1f5f9;--panel:#18181b;--bar:rgba(0,0,0,.95);--nav:#09090b;--line:#27272a;--mut:#a1a1aa;--inset:#000;--btn:#27272a;--btnh:#3f3f46}
+[data-theme=dark]{--bg:#0f172a;--panel:#1e293b;--bar:rgba(15,23,42,.95);--nav:#020617;--line:#334155;--mut:#94a3b8;--inset:#0b1220;--btn:#334155;--btnh:#475569}
+[data-theme=light]{--bg:#f1f5f9;--fg:#1e293b;--panel:#fff;--bar:rgba(255,255,255,.95);--nav:#e2e8f0;--line:#cbd5e1;--mut:#64748b;--inset:#f1f5f9;--btn:#e2e8f0;--btnh:#cbd5e1}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0}
+body{background:var(--bg);color:var(--fg);font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;min-height:100vh;padding-bottom:110px;user-select:none;-webkit-user-select:none}
+input,textarea,select{user-select:text;-webkit-user-select:text}
+.ic{display:inline-block;font-style:normal;font-weight:700;line-height:1;font-size:1.05em;text-align:center;min-width:1.05em;flex-shrink:0}
+.ic.big{font-size:2.4rem;min-width:2.6rem}.ic.sm{font-size:.85em}.ic.huge{font-size:5rem;line-height:1.1}
+header{position:sticky;top:0;z-index:30;background:var(--bar);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);padding:12px 16px;display:flex;align-items:center;justify-content:space-between}
+.brand{display:flex;align-items:center;gap:10px}
+.logo{width:36px;height:36px;border-radius:50%;background:var(--panel);border:1px solid var(--line);display:flex;align-items:center;justify-content:center;color:var(--accent);font-size:18px}
+h1{font-size:16px;margin:0;letter-spacing:-.01em;color:var(--accent)}
+.sub{font-size:10px;color:var(--mut);font-weight:600}
+nav{background:var(--nav);border-bottom:1px solid var(--line);padding:8px 16px 0;display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
+nav::-webkit-scrollbar{display:none}
+nav button{background:none;border:0;border-bottom:2px solid transparent;color:var(--mut);font-size:12px;font-weight:600;padding:10px 16px;display:flex;gap:8px;align-items:center;white-space:nowrap;cursor:pointer;border-radius:8px 8px 0 0}
+nav button.on{color:var(--accent);border-color:var(--accent)}
+main{max-width:720px;margin:0 auto;padding:16px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:14px;margin-bottom:12px}
+.card h2{font-size:15px;margin:0 0 4px}.card h3{font-size:13px;margin:0 0 8px}
+.tiny{font-size:11px;color:var(--mut)}
+.btn{background:var(--btn);color:var(--fg);border:0;border-radius:12px;font-size:12px;font-weight:600;padding:9px 13px;cursor:pointer;display:inline-flex;gap:7px;align-items:center;justify-content:center}
+.btn:hover{background:var(--btnh)}.btn:disabled{opacity:.4;pointer-events:none}
+.btn.acc{background:var(--accent);color:#fff}.btn.acc:hover{opacity:.9}
+.btn.red{background:#dc2626;color:#fff}
+.btn.lg{padding:14px 18px;font-size:14px;border-radius:14px}
+.btn.sq{padding:8px;width:34px;height:34px}
+.flex{display:flex;gap:8px;align-items:center}.wrap{flex-wrap:wrap}.grow{flex:1;min-width:0}.between{justify-content:space-between}
+.inp{width:100%;background:var(--inset);border:1px solid var(--line);color:var(--fg);border-radius:12px;padding:10px 12px;font-size:13px;outline:none}
+.inp:focus{border-color:var(--accent)}
+textarea.inp{min-height:70px;resize:vertical;font-family:inherit}
+.row{display:flex;align-items:center;gap:10px;padding:10px 12px;background:var(--inset);border:1px solid var(--line);border-radius:12px;margin-bottom:6px;font-size:13px;font-weight:600;cursor:pointer}
+.row .nm{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.row.dead .nm{text-decoration:line-through;opacity:.5}
+.rl{font-size:11px;color:var(--mut);font-weight:500;display:flex;gap:5px;align-items:center}
+.chk{width:22px;height:22px;border:2px solid var(--line);border-radius:7px;display:flex;align-items:center;justify-content:center;font-size:13px;color:#fff;flex-shrink:0}
+.dead .chk{background:#dc2626;border-color:#dc2626}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px}
+.pick{background:var(--inset);border:2px solid var(--line);border-radius:12px;padding:12px 8px;font-size:13px;font-weight:600;text-align:center;cursor:pointer;color:var(--fg);overflow:hidden;text-overflow:ellipsis}
+.pick.sel{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 18%,transparent)}
+.script{background:var(--inset);border-left:3px solid var(--accent);border-radius:10px;padding:12px;font-size:14px;line-height:1.5;margin:10px 0;font-style:italic}
+.note{background:rgba(245,158,11,.1);border:1px solid rgba(245,158,11,.4);color:#f59e0b;border-radius:12px;padding:10px 12px;font-size:12px;margin-bottom:10px}
+.good{background:color-mix(in srgb,var(--accent) 12%,transparent);border:1px solid var(--accent);border-radius:12px;padding:10px 12px;font-size:13px;margin:10px 0;font-weight:600}
+.win{text-align:center;padding:18px}.win h2{font-size:20px;color:var(--accent)}
+.bar{height:5px;background:var(--line);border-radius:5px;overflow:hidden;margin:10px 0}
+.bar i{display:block;height:100%;background:var(--accent)}
+.stephead{display:flex;gap:14px;align-items:center;color:var(--accent)}
+.stephead h2{color:var(--fg);font-size:20px}
+.step{display:flex;align-items:center;gap:10px;margin-bottom:8px}
+.cnt{min-width:24px;text-align:center;font-weight:700}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.seg button{padding:14px;border-radius:14px;border:2px solid var(--line);background:var(--inset);color:var(--fg);font-weight:700;font-size:14px;cursor:pointer;display:flex;gap:8px;align-items:center;justify-content:center}
+.seg button.on{border-color:var(--accent);color:var(--accent)}
+.sw{display:flex;align-items:center;justify-content:space-between;padding:10px 0;border-top:1px solid var(--line);font-size:13px;gap:12px}
+.sw:first-of-type{border-top:0}
+.sw input{width:20px;height:20px;accent-color:var(--accent)}
+.dots{display:flex;gap:14px;padding-top:6px}.dot{width:28px;height:28px;border-radius:50%;border:2px solid transparent;cursor:pointer}
+.actionbar{position:fixed;left:0;right:0;bottom:26px;z-index:20;padding:0 16px}
+.actionbar>div{max-width:720px;margin:0 auto;background:var(--bar);backdrop-filter:blur(10px);border:1px solid var(--line);border-radius:18px;padding:10px;display:flex;gap:8px}
+.actionbar .btn{flex:1}
+.sig{position:fixed;bottom:4px;left:0;right:0;text-align:center;font-size:10px;font-family:monospace;letter-spacing:.2em;color:var(--mut);text-transform:uppercase;pointer-events:none;z-index:10}
+#toast{position:fixed;top:78px;left:50%;transform:translateX(-50%);z-index:80;background:var(--btn);border:1px solid var(--line);padding:8px 14px;border-radius:12px;font-size:12px;font-weight:600;max-width:90vw;text-align:center;display:none}
+.ov{position:fixed;inset:0;z-index:70;background:var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px;text-align:center;gap:16px}
+.ov h1{font-size:28px;color:var(--fg)}
+.rolecard{border:2px solid var(--accent);border-radius:22px;padding:28px;max-width:340px;width:100%;background:var(--panel)}
+.rolecard .ic.huge{color:var(--accent)}
+.cmd{background:var(--inset);border:1px solid var(--line);border-radius:12px;padding:10px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:11px;white-space:pre-wrap;word-break:break-all;max-height:180px;overflow:auto;user-select:text;-webkit-user-select:text}
+ol.steps{padding-left:18px;margin:6px 0;font-size:12px;line-height:1.6;color:var(--mut)}
+.blur{filter:blur(7px)}
+details summary{cursor:pointer;font-size:13px;font-weight:700;padding:2px 0}
+.logline{font-size:12px;padding:5px 0;border-top:1px solid var(--line);color:var(--mut)}
+select.inp{width:auto;padding:6px 8px;font-size:12px}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">
+    <div class="logo" id="logoIc"></div>
+    <div><h1>WEREWOLF MAFIA</h1><div class="sub" id="modeSub"></div></div>
+  </div>
+  <div class="flex"><button class="btn sq" data-act="tab" data-t="settings" aria-label="Settings" id="gearBtn"></button></div>
+</header>
+<nav id="nav"></nav>
+<div id="toast"></div>
+<main id="view"></main>
+<div id="bar"></div>
+<div class="sig">Made by REAPER-357</div>
+<div id="overlay"></div>
+
+<script>
+/* ============ Data ============ */
+const MODES={
+ werewolf:{label:'Werewolf',icon:'paw-print',evil:'werewolf',base:'villager',evilTeam:'Werewolves',goodTeam:'Villagers',
+  order:['cupid','doctor','seer','werewolf','witch'],
+  roles:{
+   werewolf:{n:'Werewolf',ic:'paw-print',d:'Wakes each night to choose a victim.',s:'Werewolves, open your eyes. Silently agree on a victim and point to them. Werewolves, close your eyes.'},
+   villager:{n:'Villager',ic:'house',d:'No special power. Votes by day.'},
+   seer:{n:'Seer',ic:'eye',d:'Checks one player each night: werewolf or not.',s:'Seer, open your eyes. Point to the player you want to check. (Thumbs up = werewolf, thumbs down = not.) Seer, close your eyes.'},
+   doctor:{n:'Doctor',ic:'stethoscope',d:'Protects one player from the werewolves each night.',s:'Doctor, open your eyes. Point to the player you want to protect tonight. Doctor, close your eyes.'},
+   witch:{n:'Witch',ic:'flask-conical',d:'One healing potion and one poison potion, each used once.',s:'Witch, open your eyes. I will show you tonight\'s victim. Do you want to heal them? Do you want to poison someone? Witch, close your eyes.'},
+   hunter:{n:'Hunter',ic:'crosshair',d:'When eliminated, takes one other player down too.'},
+   cupid:{n:'Cupid',ic:'heart',d:'Night 1: links two lovers. If one dies, the other dies too.',s:'Cupid, open your eyes. Point to the two players who will fall in love. Cupid, close your eyes. Lovers, open your eyes, look at each other, then close your eyes.'}
+  }},
+ mafia:{label:'Mafia',icon:'venetian-mask',evil:'mafia',base:'townsperson',evilTeam:'the Mafia',goodTeam:'Town',
+  order:['escort','mafia','doctor','detective','vigilante'],
+  roles:{
+   mafia:{n:'Mafia',ic:'venetian-mask',d:'Wakes each night to choose a victim.',s:'Mafia, open your eyes. Silently agree on a target and point to them. Mafia, close your eyes.'},
+   townsperson:{n:'Townsperson',ic:'house',d:'No special power. Votes by day.'},
+   detective:{n:'Detective',ic:'search',d:'Investigates one player each night: Mafia or not.',s:'Detective, open your eyes. Point to the player you want to investigate. (Thumbs up = Mafia, thumbs down = not.) Detective, close your eyes.'},
+   doctor:{n:'Doctor',ic:'stethoscope',d:'Protects one player each night.',s:'Doctor, open your eyes. Point to the player you want to protect tonight. Doctor, close your eyes.'},
+   escort:{n:'Escort',ic:'ban',d:'Blocks one player\'s night action.',s:'Escort, open your eyes. Point to the player you want to distract tonight. Escort, close your eyes.'},
+   vigilante:{n:'Vigilante',ic:'crosshair',d:'Has one bullet to use on any night.',s:'Vigilante, open your eyes. Do you want to use your one bullet tonight? If so, point to the target. Vigilante, close your eyes.'}
+  }}
+};
+const $=s=>document.querySelector(s);
+const esc=s=>String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+// Built-in emoji icons: nothing to download or copy, works offline from system fonts
+const EMO={'paw-print':'🐺','venetian-mask':'🎭','house':'🏠','eye':'👁️','eye-off':'🙈','stethoscope':'🩺','flask-conical':'🧪','crosshair':'🎯','heart':'💘','ban':'🚫','search':'🕵️',
+ 'users':'👥','dices':'🎲','play':'▶️','settings':'⚙️','user-plus':'➕','file-spreadsheet':'📄','clipboard-list':'📋','save':'💾','folder-open':'📂','trash-2':'🗑️','pencil':'✏️','x':'✕',
+ 'minus':'−','plus':'+','rotate-ccw':'↺','shuffle':'🔀','hand':'✋','check':'✓','chevron-left':'‹','chevron-right':'›','moon':'🌙','sun':'☀️','trophy':'🏆',
+ 'sheet':'📗','copy':'📑','share':'📤','download':'⬇️','install':'📲','link':'🔗'};
+const ic=(n,c='')=>`<i class="ic ${c}" aria-hidden="true">${EMO[n]||''}</i>`;
+const load=(k,d)=>{try{const v=JSON.parse(localStorage.getItem(k));return v&&typeof v==='object'?Object.assign(d,v):d}catch(e){return d}};
+
+let G=load('fmm_game',{mode:'werewolf',players:[],counts:{werewolf:null,mafia:null},dealt:false,phase:'setup',round:0,steps:[],step:0,night:{},potions:{},lovers:[],dawn:null,announce:'',log:[]});
+let ST=load('fmm_settings',{theme:'black',accent:'#10b981',revealDeath:true,callDead:true,scripts:true,hideRoles:true,sheetUrl:''});
+let installEvt=null;
+let rosters=load('fmm_rosters',{});
+let tab='players';
+let ui={reveal:null,showRoles:false};
+
+const M=()=>MODES[G.mode];
+const P=id=>G.players.find(p=>p.id===id);
+const rn=k=>(M().roles[k]||{n:'—'}).n;
+const save=()=>{try{localStorage.setItem('fmm_game',JSON.stringify(G));localStorage.setItem('fmm_settings',JSON.stringify(ST));localStorage.setItem('fmm_rosters',JSON.stringify(rosters))}catch(e){}};
+const upd=fn=>{fn();save();render()};
+const logAdd=t=>G.log.push({r:G.round,t});
+let tt;const toast=m=>{const e=$('#toast');e.textContent=m;e.style.display='block';clearTimeout(tt);tt=setTimeout(()=>e.style.display='none',2800)};
+const uid=()=>'p'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+
+/* ============ Theme ============ */
+function applyTheme(){
+ document.documentElement.setAttribute('data-theme',ST.theme);
+ document.documentElement.style.setProperty('--accent',ST.accent);
+ $('meta[name=theme-color]').setAttribute('content',{black:'#000000',dark:'#0f172a',light:'#f1f5f9'}[ST.theme]);
+}
+
+/* ============ Role counts ============ */
+function suggest(n,mode){
+ const c={};
+ if(mode==='werewolf'){c.werewolf=Math.max(1,Math.round(n/4));c.seer=n>=5?1:0;c.doctor=n>=6?1:0;c.witch=n>=8?1:0;c.hunter=n>=9?1:0;c.cupid=n>=10?1:0}
+ else{c.mafia=Math.max(1,Math.round(n/4));c.detective=n>=5?1:0;c.doctor=n>=6?1:0;c.escort=n>=9?1:0;c.vigilante=n>=10?1:0}
+ return c;
+}
+const getCounts=()=>G.counts[G.mode]||suggest(G.players.length,G.mode);
+const baseCount=()=>{const c=getCounts();return G.players.length-Object.keys(c).filter(k=>k!==M().base).reduce((s,k)=>s+(c[k]||0),0)};
+
+/* ============ Import ============ */
+function parseCSV(t){
+ const rows=[];let row=[],cur='',q=false;
+ for(let i=0;i<t.length;i++){const ch=t[i];
+  if(q){if(ch==='"'){if(t[i+1]==='"'){cur+='"';i++}else q=false}else cur+=ch}
+  else if(ch==='"')q=true;
+  else if(ch===','||ch==='\t'||ch===';'){row.push(cur);cur=''}
+  else if(ch==='\n'||ch==='\r'){if(ch==='\r'&&t[i+1]==='\n')i++;row.push(cur);rows.push(row);row=[];cur=''}
+  else cur+=ch}
+ if(cur||row.length){row.push(cur);rows.push(row)}
+ return rows;
+}
+function extractNames(rows){
+ rows=rows.filter(r=>r&&r.some(c=>String(c==null?'':c).trim()));
+ if(!rows.length)return[];
+ const hdr=rows[0].map(c=>String(c==null?'':c).trim().toLowerCase());
+ const find=re=>hdr.findIndex(h=>re.test(h));
+ let body=rows,get;
+ const fi=find(/first/),li=find(/last|sur/),ni=find(/^(full\s*)?(student\s*)?name$|^student$/);
+ if(fi>-1&&li>-1){body=rows.slice(1);get=r=>`${r[fi]||''} ${r[li]||''}`}
+ else if(ni>-1){body=rows.slice(1);get=r=>r[ni]}
+ else if(find(/name/)>-1){const x=find(/name/);body=rows.slice(1);get=r=>r[x]}
+ else{let col=0;while(col<hdr.length&&!hdr[col])col++;get=r=>r[col]}
+ return body.map(r=>String(get(r)==null?'':get(r)).replace(/\s+/g,' ').trim()).filter(Boolean);
+}
+/*XLSX-START*/
+// Built-in .xlsx reader (no library): unzip with the browser's DecompressionStream, read the first sheet.
+async function readXlsx(buf){
+ const u8=new Uint8Array(buf),dv=new DataView(buf),dec=new TextDecoder();
+ let e=u8.length-22;while(e>=0&&dv.getUint32(e,true)!==0x06054b50)e--;
+ if(e<0)throw new Error('not a zip');
+ const count=dv.getUint16(e+10,true);let p=dv.getUint32(e+16,true);const files={};
+ for(let i=0;i<count&&dv.getUint32(p,true)===0x02014b50;i++){
+  const nl=dv.getUint16(p+28,true),el=dv.getUint16(p+30,true),cl=dv.getUint16(p+32,true);
+  files[dec.decode(u8.subarray(p+46,p+46+nl))]={method:dv.getUint16(p+10,true),size:dv.getUint32(p+20,true),off:dv.getUint32(p+42,true)};
+  p+=46+nl+el+cl;
+ }
+ const get=async name=>{
+  const f=files[name];if(!f)return null;
+  const s=f.off+30+dv.getUint16(f.off+26,true)+dv.getUint16(f.off+28,true),data=u8.subarray(s,s+f.size);
+  if(f.method===0)return dec.decode(data);
+  return await new Response(new Blob([data]).stream().pipeThrough(new DecompressionStream('deflate-raw'))).text();
+ };
+ const unesc=s=>s.replace(/&#x([0-9a-f]+);/gi,(m,h)=>String.fromCodePoint(parseInt(h,16))).replace(/&#(\d+);/g,(m,d)=>String.fromCodePoint(+d)).replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&quot;/g,'"').replace(/&apos;/g,"'").replace(/&amp;/g,'&');
+ const texts=x=>{let o='',m;const re=/<t\b[^>]*>([\s\S]*?)<\/t>/g;x=x.replace(/<rPh\b[\s\S]*?<\/rPh>/g,'');while((m=re.exec(x)))o+=m[1];return unesc(o)};
+ const sst=[];const ssx=await get('xl/sharedStrings.xml');
+ if(ssx){let m;const re=/<si\b[^>]*>([\s\S]*?)<\/si>/g;while((m=re.exec(ssx)))sst.push(texts(m[1]))}
+ let path=null;
+ const wbx=await get('xl/workbook.xml'),rel=await get('xl/_rels/workbook.xml.rels');
+ if(wbx&&rel){
+  const sh=/<sheet\b[^>]*?r:id="([^"]+)"/.exec(wbx);
+  if(sh){const rm=new RegExp('<Relationship\\b[^>]*?Id="'+sh[1]+'"[^>]*>').exec(rel);
+   const tg=rm&&/Target="([^"]+)"/.exec(rm[0]);
+   if(tg)path=tg[1].replace(/^\//,'').replace(/^(?!xl\/)/,'xl/')}
+ }
+ if(!path||!files[path])path=Object.keys(files).filter(k=>/^xl\/worksheets\/[^/]+\.xml$/.test(k)).sort()[0];
+ const sx=path&&await get(path);if(!sx)throw new Error('no sheet');
+ const rows=[];let m;const cre=/<c\b([^>]*?)(?:\/>|>([\s\S]*?)<\/c>)/g;
+ while((m=cre.exec(sx))){
+  if(m[2]==null)continue;
+  const ref=/\br="([A-Z]+)(\d+)"/.exec(m[1]);if(!ref)continue;
+  const t=(/\bt="([^"]+)"/.exec(m[1])||[])[1];let v='';
+  if(t==='inlineStr')v=texts(m[2]);
+  else{const vm=/<v\b[^>]*>([\s\S]*?)<\/v>/.exec(m[2]);if(vm)v=t==='s'?(sst[+vm[1]]||''):unesc(vm[1])}
+  let col=0;for(const ch of ref[1])col=col*26+ch.charCodeAt(0)-64;
+  (rows[+ref[2]-1]=rows[+ref[2]-1]||[])[col-1]=v;
+ }
+ const out=[];for(let r=0;r<rows.length;r++){const src=rows[r]||[],row=[];for(let c=0;c<src.length;c++)row.push(src[c]==null?'':src[c]);out.push(row)}
+ return out;
+}
+/*XLSX-END*/
+async function importFile(file){
+ const ext=file.name.split('.').pop().toLowerCase();let rows;
+ if(['xls','ods'].includes(ext)){toast('Old .xls/.ods files are not supported. In Excel use Save As → .xlsx or CSV.');return}
+ try{
+  if(['xlsx','xlsm'].includes(ext))rows=await readXlsx(await file.arrayBuffer());
+  else rows=parseCSV(await file.text());
+ }catch(e){toast('Could not read that file. Try saving it as .xlsx or CSV.');return}
+ const names=extractNames(rows);
+ if(!names.length){toast('No names found in that file.');return}
+ if(G.players.length&&!confirm(`Replace the current ${G.players.length} players with ${names.length} names from the file?`))return;
+ upd(()=>{setPlayers(names);});
+ toast(`Loaded ${names.length} players`);
+}
+function setPlayers(names){
+ G.players=names.map(n=>({id:uid(),name:n,role:null,alive:true}));
+ resetGameState();
+}
+function resetGameState(){
+ G.players.forEach(p=>{p.role=null;p.alive=true;p.hd=false});
+ Object.assign(G,{dealt:false,phase:'setup',round:0,steps:[],step:0,night:{},potions:{},lovers:[],dawn:null,announce:'',log:[]});
+}
+
+/* ============ Deal ============ */
+function deal(){
+ const n=G.players.length;
+ if(n<4){toast('Add at least 4 players first.');return}
+ if(baseCount()<0){toast('Too many special roles for this many players.');return}
+ const c=getCounts(),list=[];
+ Object.keys(M().roles).forEach(k=>{const cnt=k===M().base?baseCount():(c[k]||0);for(let i=0;i<cnt;i++)list.push(k)});
+ const sh=shuffle(list);
+ upd(()=>{resetGameState();G.players.forEach((p,i)=>p.role=sh[i]);G.dealt=true;ui.reveal=null;ui.showRoles=false});
+ toast('Roles dealt');
+}
+
+/* ============ Game flow ============ */
+function buildSteps(){
+ return M().order.filter(r=>(r!=='cupid'||G.round===1)&&G.players.some(p=>p.role===r&&(ST.callDead||p.alive)));
+}
+function startNight(){
+ G.round++;G.phase='night';G.step=0;G.night={};G.dawn=null;G.steps=buildSteps();
+ logAdd(`Night ${G.round} begins`);
+ if(!G.steps.length)computeDawn();
+}
+function kill(id,why){
+ const p=P(id);if(!p||!p.alive)return;
+ p.alive=false;logAdd(`${p.name} (${rn(p.role)}) is out${why?' – '+why:''}`);
+ if(G.lovers.includes(id)){const o=P(G.lovers.find(x=>x!==id));if(o&&o.alive)kill(o.id,'heartbreak')}
+}
+function computeDawn(){
+ const n=G.night,notes=[],ids=new Set();
+ const blockedRole=n.block&&P(n.block)?P(n.block).role:null;
+ let protect=n.protect;
+ if(blockedRole==='doctor'&&protect){notes.push('The Escort blocked the Doctor, so the protection failed.');protect=null}
+ if(n.kill){
+  if(n.heal){notes.push(`The Witch healed ${P(n.kill).name}.`);G.potions.heal=true}
+  else if(protect===n.kill)notes.push(`The Doctor saved ${P(n.kill).name}.`);
+  else{ids.add(n.kill);notes.push(`${P(n.kill).name} was attacked by ${M().evilTeam}.`)}
+ }
+ if(n.poison){ids.add(n.poison);G.potions.poison=true;notes.push(`The Witch poisoned ${P(n.poison).name}.`)}
+ if(n.shoot&&blockedRole!=='vigilante'){
+  G.potions.bullet=true;
+  if(protect===n.shoot)notes.push(`The Doctor saved ${P(n.shoot).name} from the Vigilante.`);
+  else{ids.add(n.shoot);notes.push(`${P(n.shoot).name} was shot by the Vigilante.`)}
+ }else if(n.shoot)notes.push('The Vigilante was blocked.');
+ if(blockedRole==='detective')notes.push('The Detective was blocked (tell them nothing was learned).');
+ G.dawn={ids:[...ids],notes};G.phase='dawn';
+}
+function announce(){
+ const before=new Set(G.players.filter(p=>p.alive).map(p=>p.id));
+ G.dawn.ids.forEach(id=>kill(id,'night'));
+ const died=G.players.filter(p=>before.has(p.id)&&!p.alive);
+ const names=died.map(p=>ST.revealDeath?`${p.name} (the ${rn(p.role)})`:p.name);
+ G.announce=names.length?`Dawn breaks. During the night, ${names.join(' and ')} ${names.length>1?'were':'was'} killed.`:'Dawn breaks. Nobody was killed last night.';
+ logAdd(G.announce);G.phase='day';G.dawn=null;
+}
+function winner(){
+ if(!G.dealt||G.phase==='setup')return null;
+ const alive=G.players.filter(p=>p.alive),evil=alive.filter(p=>p.role===M().evil).length,good=alive.length-evil;
+ if(evil===0)return'good';
+ if(evil>=good)return'evil';
+ return null;
+}
+
+/* ============ Share / export ============ */
+const APPS_SCRIPT=`function doPost(e) {
+  var d = JSON.parse(e.postData.contents);
+  var ss = SpreadsheetApp.getActiveSpreadsheet();
+  var name = String(d.tab || 'Roles').replace(/[^A-Za-z0-9 ._-]/g, '-').substring(0, 90);
+  var sh = ss.getSheetByName(name) || ss.insertSheet(name);
+  sh.clear();
+  var rows = [['Student', 'Role', 'Team', 'Status']].concat(d.rows || []);
+  var rng = sh.getRange(1, 1, rows.length, 4);
+  rng.setNumberFormat('@');
+  rng.setValues(rows);
+  sh.getRange(1, 1, 1, 4).setFontWeight('bold');
+  sh.setFrozenRows(1);
+  return ContentService.createTextOutput('ok');
+}`;
+function today(){const d=new Date(),z=n=>String(n).padStart(2,'0');return `${d.getFullYear()}-${z(d.getMonth()+1)}-${z(d.getDate())}`}
+function exportRows(){
+ const evilTeam=M().evilTeam.replace(/^the /,'');
+ return G.players.map(p=>[p.name,rn(p.role),p.role===M().evil?evilTeam:M().goodTeam,p.alive?'Alive':'Out']);
+}
+const safeCell=s=>{s=String(s).replace(/[\t\r\n]+/g,' ');return /^[=+\-@]/.test(s)?"'"+s:s};
+function toTSV(){return [['Student','Role','Team','Status'],...exportRows()].map(r=>r.map(safeCell).join('\t')).join('\n')}
+function toCSV(){return '﻿'+[['Student','Role','Team','Status'],...exportRows()].map(r=>r.map(c=>'"'+safeCell(c).replace(/"/g,'""')+'"').join(',')).join('\r\n')}
+async function copyText(t){
+ try{await navigator.clipboard.writeText(t);return true}catch(e){}
+ try{const a=document.createElement('textarea');a.value=t;a.style.cssText='position:fixed;opacity:0';document.body.appendChild(a);a.select();const ok=document.execCommand('copy');a.remove();return ok}catch(e){return false}
+}
+async function sendToSheets(){
+ if(!G.dealt){toast('Deal roles first.');return}
+ const url=(ST.sheetUrl||'').trim();
+ if(!url){toast('Add your Google Sheets link in Settings first.');tab='settings';render();window.scrollTo(0,0);return}
+ if(!url.startsWith('https://script.google.com/')){toast('That link does not look like a Google Apps Script web app link.');return}
+ toast('Sending…');
+ try{
+  await fetch(url,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({app:'Werewolf Mafia',mode:M().label,tab:`${M().label} ${today()}`,rows:exportRows()})});
+  toast('Sent. Open your sheet to check the new tab.');
+ }catch(e){toast('Could not reach Google Sheets. Check your internet and the link.')}
+}
+async function shareCSV(){
+ if(!G.dealt){toast('Deal roles first.');return}
+ const name=`${M().label.toLowerCase()}-roles-${today()}.csv`,csv=toCSV();
+ try{
+  const f=new File([csv],name,{type:'text/csv'});
+  if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],title:'Class roles'});return}
+ }catch(e){if(e&&e.name==='AbortError')return}
+ const url=URL.createObjectURL(new Blob([csv],{type:'text/csv'})),a=document.createElement('a');
+ a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1500);
+ toast('Saved '+name);
+}
+function shareCard(){
+ if(!G.dealt)return'';
+ return `<div class="card"><h3>Share roster &amp; roles</h3><p class="tiny">${G.players.length} students with role, team and who is out. Anyone who can open the sheet can see the roles.</p>
+  <div class="flex wrap"><button class="btn acc" data-act="sendSheets">${ic('sheet')}Send to Google Sheets</button><button class="btn" data-act="copySheet">${ic('copy')}Copy for Sheets</button><button class="btn" data-act="shareCSV">${ic('share')}Share / save CSV</button></div></div>`;
+}
+
+/* ============ Rendering ============ */
+function render(){
+ applyTheme();
+ $('#logoIc').innerHTML=ic(M().icon);
+ $('#gearBtn').innerHTML=ic('settings');
+ $('#modeSub').textContent=`${M().label} · ${G.players.length} players`;
+ const tabs=[['players','users','Players'],['roles','dices','Roles'],['play','play','Play'],['settings','settings','Settings']];
+ $('#nav').innerHTML=tabs.map(t=>`<button data-act="tab" data-t="${t[0]}" class="${tab===t[0]?'on':''}">${ic(t[1])}<span>${t[2]}</span></button>`).join('');
+ $('#view').innerHTML={players:vPlayers,roles:vRoles,play:vPlay,settings:vSettings}[tab]();
+ $('#bar').innerHTML=tab==='play'?playBar():'';
+ renderOverlay();
+}
+
+function vPlayers(){
+ const rs=Object.keys(rosters);
+ return `
+ <div class="card"><h3>Add a player</h3>
+  <div class="flex"><input class="inp" id="newName" placeholder="Student name" autocomplete="off"><button class="btn acc" data-act="addPlayer">${ic('user-plus')}Add</button></div></div>
+ <div class="card"><h3>Load a class</h3>
+  <label class="btn acc" style="width:100%">${ic('file-spreadsheet')}Load from Excel / CSV<input type="file" id="fileIn" accept=".xlsx,.xlsm,.csv,.txt" hidden></label>
+  <p class="tiny">Uses the first sheet. Finds a "Name" column, or "First" + "Last" columns, otherwise the first column.</p>
+  <textarea class="inp" id="pasteBox" placeholder="…or paste names, one per line"></textarea>
+  <div class="flex" style="margin-top:8px"><button class="btn" data-act="pasteAdd">${ic('clipboard-list')}Add pasted names</button></div></div>
+ <div class="card"><h3>Saved classes</h3>
+  <div class="flex"><input class="inp" id="rosterName" placeholder="Class name (e.g. Period 3)"><button class="btn" data-act="saveRoster">${ic('save')}Save</button></div>
+  <div style="margin-top:10px">${rs.length?rs.map(k=>`<div class="row" style="cursor:default"><span class="nm">${esc(k)} <span class="tiny">· ${rosters[k].length}</span></span><button class="btn sq" data-act="loadRoster" data-k="${esc(k)}" aria-label="Load">${ic('folder-open')}</button><button class="btn sq" data-act="delRoster" data-k="${esc(k)}" aria-label="Delete">${ic('trash-2')}</button></div>`).join(''):'<p class="tiny">Nothing saved yet.</p>'}</div></div>
+ <div class="card"><div class="flex between"><h3 style="margin:0">Players (${G.players.length})</h3>${G.players.length?`<button class="btn" data-act="clearPlayers">${ic('trash-2')}Clear all</button>`:''}</div>
+  <div style="margin-top:10px">${G.players.length?G.players.map(p=>`<div class="row" style="cursor:default"><span class="nm" data-act="rename" data-id="${p.id}">${esc(p.name)}</span><button class="btn sq" data-act="rename" data-id="${p.id}" aria-label="Rename">${ic('pencil')}</button><button class="btn sq" data-act="delPlayer" data-id="${p.id}" aria-label="Remove">${ic('x')}</button></div>`).join(''):'<p class="tiny">No players yet.</p>'}</div></div>`;
+}
+
+function vRoles(){
+ const n=G.players.length,c=getCounts(),base=baseCount(),m=M();
+ const rows=Object.keys(m.roles).map(k=>{
+  const r=m.roles[k];
+  if(k===m.base)return `<div class="step">${ic(r.ic)}<div class="grow"><b style="font-size:13px">${r.n}</b><div class="tiny">${r.d} (fills the rest)</div></div><span class="cnt" style="${base<0?'color:#ef4444':''}">${base}</span></div>`;
+  return `<div class="step">${ic(r.ic)}<div class="grow"><b style="font-size:13px">${r.n}</b><div class="tiny">${r.d}</div></div>
+   <button class="btn sq" data-act="cnt" data-k="${k}" data-d="-1" aria-label="Fewer">${ic('minus')}</button><span class="cnt">${c[k]||0}</span><button class="btn sq" data-act="cnt" data-k="${k}" data-d="1" aria-label="More">${ic('plus')}</button></div>`}).join('');
+ let sheet='';
+ if(G.dealt){
+  sheet=`<div class="card"><div class="flex between"><h3 style="margin:0">Moderator sheet</h3><button class="btn" data-act="toggleShow">${ic(ui.showRoles?'eye-off':'eye')}${ui.showRoles?'Hide':'Show'}</button></div>
+  <p class="tiny">Change a role with the dropdown if you want to assign by hand.</p>
+  ${G.players.map(p=>`<div class="row" style="cursor:default"><span class="nm">${esc(p.name)}</span>
+   <select class="inp ${ui.showRoles?'':'blur'}" data-sel="${p.id}">${Object.keys(m.roles).map(k=>`<option value="${k}" ${p.role===k?'selected':''}>${m.roles[k].n}</option>`).join('')}</select></div>`).join('')}</div>
+  <div class="card"><button class="btn acc lg" style="width:100%" data-act="reveal">${ic('hand')}Reveal roles (pass the phone)</button></div>`;
+ }
+ return `<div class="card"><h2>${m.label} roles</h2><p class="tiny">${n} players. ${base<0?'<b style="color:#ef4444">Too many special roles.</b> ':''}Adjust the counts, then deal.</p>${rows}
+  <div class="flex wrap" style="margin-top:10px"><button class="btn" data-act="autoRoles">${ic('rotate-ccw')}Auto-suggest</button><button class="btn acc" data-act="deal" ${n<4||base<0?'disabled':''}>${ic('shuffle')}${G.dealt?'Re-deal roles':'Deal roles'}</button></div></div>${sheet}${shareCard()}`;
+}
+
+function holdersLine(r){
+ const h=G.players.filter(p=>p.role===r),a=h.filter(p=>p.alive);
+ return a.length?`<div class="tiny">Wake: <b style="color:var(--fg)">${a.map(p=>esc(p.name)).join(', ')}</b></div>`:`<div class="note" style="margin:8px 0 0">Everyone with this role is out. Run the call anyway so nobody can tell.</div>`;
+}
+function chips(key,max=1){
+ const sel=[].concat(G.night[key]||[]);
+ return `<div class="grid">${G.players.filter(p=>p.alive).map(p=>`<button class="pick ${sel.includes(p.id)?'sel':''}" data-act="pick" data-key="${key}" data-max="${max}" data-id="${p.id}">${esc(p.name)}</button>`).join('')}</div>`;
+}
+function stepAction(r){
+ const n=G.night,m=M(),alive=G.players.some(p=>p.role===r&&p.alive);
+ if(!alive)return'';
+ if(r===m.evil)return `<h3>Victim</h3>${chips('kill')}`;
+ if(r==='doctor')return `<h3>Protect</h3>${chips('protect')}`;
+ if(r==='escort')return `<h3>Block</h3>${chips('block')}`;
+ if(r==='cupid')return `<h3>Pick two lovers</h3>${chips('lovers',2)}${G.lovers.length===2?`<div class="good">Lovers: ${G.lovers.map(i=>esc(P(i).name)).join(' & ')}</div>`:''}`;
+ if(r==='seer'||r==='detective'){
+  const t=n.inspect&&P(n.inspect),isE=t&&t.role===m.evil,word=r==='seer'?'a WEREWOLF':'MAFIA',no=r==='seer'?'NOT a werewolf':'NOT Mafia';
+  return `<h3>Check</h3>${chips('inspect')}${t?`<div class="good">${esc(t.name)} is ${isE?word+' – thumbs up':no+' – thumbs down'}</div>`:''}`;
+ }
+ if(r==='vigilante')return G.potions.bullet?`<div class="note">The bullet has already been used.</div>`:`<h3>Shoot (optional)</h3>${chips('shoot')}`;
+ if(r==='witch'){
+  const v=n.kill&&P(n.kill);
+  return `<div class="good">Tonight's victim: ${v?esc(v.name):'nobody'}</div>
+  ${G.potions.heal?'<div class="tiny">Healing potion already used.</div>':`<button class="btn ${n.heal?'acc':''}" data-act="witchHeal" ${v?'':'disabled'}>${ic('heart')}${n.heal?'Healing – victim will live':'Use healing potion'}</button>`}
+  ${G.potions.poison?'<div class="tiny" style="margin-top:8px">Poison potion already used.</div>':`<h3 style="margin-top:12px">Poison (optional)</h3>${chips('poison')}`}`;
+ }
+ return '';
+}
+
+function rosterCard(title,hint){
+ const show=ui.showRoles;
+ return `<div class="card"><div class="flex between"><h3 style="margin:0">${title}</h3><button class="btn" data-act="toggleShow">${ic(show?'eye-off':'eye')}${show?'Hide roles':'Show roles'}</button></div>
+ <p class="tiny">${hint}</p>
+ ${G.players.map(p=>{const r=M().roles[p.role];const vis=show||(!p.alive&&ST.revealDeath);
+  return `<div class="row ${p.alive?'':'dead'}" data-act="toggleAlive" data-id="${p.id}"><span class="chk">${p.alive?'':ic('check','sm')}</span><span class="nm">${esc(p.name)}</span>${vis&&r?`<span class="rl">${ic(r.ic,'sm')}${r.n}</span>`:''}</div>`}).join('')}</div>`;
+}
+
+function vPlay(){
+ if(!G.players.length)return `<div class="card"><h2>No players yet</h2><p class="tiny">Add or load your class first.</p><button class="btn acc" data-act="tab" data-t="players">${ic('users')}Go to Players</button></div>`;
+ if(!G.dealt)return `<div class="card"><h2>Deal roles first</h2><p class="tiny">Roles must be assigned before the game starts.</p><button class="btn acc" data-act="tab" data-t="roles">${ic('dices')}Go to Roles</button></div>`;
+ const w=winner();
+ let h='';
+ if(w){h+=`<div class="card win">${ic('trophy','big')}<h2>${w==='good'?M().goodTeam:M().evilTeam} win!</h2><p class="tiny">${w==='good'?'Every '+rn(M().evil).toLowerCase()+' is out.':rn(M().evil)+' players now equal or outnumber everyone else.'}</p><button class="btn acc" data-act="newGame">${ic('rotate-ccw')}New game, same players</button></div>`}
+ G.players.filter(p=>p.role==='hunter'&&!p.alive&&!p.hd).forEach(p=>{h+=`<div class="note">${ic('crosshair')} Hunter <b>${esc(p.name)}</b> is out and takes one player with them. Check that player off below.<br><button class="btn" style="margin-top:8px" data-act="hunterDone" data-id="${p.id}">${ic('check')}Done</button></div>`});
+ if(G.phase==='setup'){
+  h+=`<div class="card"><h2>Ready to begin</h2><p class="tiny">${G.players.length} players, roles dealt. The first night starts when you tap the button.</p></div>`;
+ }else if(G.phase==='night'){
+  const r=G.steps[G.step],R=M().roles[r],pct=((G.step+1)/G.steps.length)*100;
+  h+=`<div class="card"><div class="stephead">${ic(R.ic,'big')}<div><div class="tiny">Night ${G.round} · Step ${G.step+1} of ${G.steps.length}</div><h2>${R.n}</h2></div></div>
+  <div class="bar"><i style="width:${pct}%"></i></div>${holdersLine(r)}
+  ${ST.scripts&&R.s?`<div class="script">${esc(R.s)}</div>`:''}${stepAction(r)}</div>`;
+ }else if(G.phase==='dawn'){
+  const alive=G.players.filter(p=>p.alive);
+  h+=`<div class="card"><h2>Dawn – overnight results</h2><p class="tiny">For your eyes only. Adjust who dies, then announce.</p>
+  ${G.dawn.notes.length?G.dawn.notes.map(t=>`<div class="logline">${esc(t)}</div>`).join(''):'<div class="logline">Nothing happened overnight.</div>'}
+  <div style="margin-top:10px">${alive.map(p=>`<div class="row ${G.dawn.ids.includes(p.id)?'dead':''}" data-act="dawnToggle" data-id="${p.id}"><span class="chk">${G.dawn.ids.includes(p.id)?ic('check','sm'):''}</span><span class="nm">${esc(p.name)}</span></div>`).join('')}</div></div>`;
+ }else if(G.phase==='day'){
+  h+=`<div class="card"><div class="stephead">${ic('sun','big')}<div><div class="tiny">Day ${G.round}</div><h2>Village discussion</h2></div></div>
+  <div class="script">${esc(G.announce)}</div><p class="tiny">After the vote, tap the eliminated player below to check them off.</p></div>`;
+ }
+ if(G.phase!=='dawn')h+=rosterCard('Players',G.phase==='night'?'Tap a name to check someone off (or bring them back).':'Checked = out.');
+ h+=shareCard();
+ h+=`<div class="card"><details><summary>${ic('clipboard-list')} Game log</summary>${G.log.length?G.log.slice().reverse().map(l=>`<div class="logline">R${l.r} · ${esc(l.t)}</div>`).join(''):'<div class="tiny">Empty.</div>'}</details></div>`;
+ return h;
+}
+function playBar(){
+ if(!G.dealt||!G.players.length)return'';
+ const w=winner();
+ let inner='';
+ if(G.phase==='setup')inner=`<button class="btn acc lg" data-act="startNight">${ic('moon')}Start Night 1</button>`;
+ else if(G.phase==='night'){
+  const last=G.step>=G.steps.length-1;
+  inner=`<button class="btn lg" data-act="back" ${G.step===0?'disabled':''}>${ic('chevron-left')}Back</button><button class="btn acc lg" data-act="next">${last?ic('sun')+'Dawn':'Next'+ic('chevron-right')}</button>`;
+ }else if(G.phase==='dawn')inner=`<button class="btn acc lg" data-act="announce">${ic('sun')}Announce &amp; start day</button>`;
+ else if(G.phase==='day')inner=w?'':`<button class="btn acc lg" data-act="startNight">${ic('moon')}Start Night ${G.round+1}</button>`;
+ return inner?`<div class="actionbar"><div>${inner}</div></div>`:'';
+}
+
+function vSettings(){
+ const cols=['#10b981','#ef4444','#3b82f6','#a855f7','#f59e0b'];
+ const sw=(k,t,d)=>`<label class="sw"><span><b>${t}</b><div class="tiny">${d}</div></span><input type="checkbox" data-set="${k}" ${ST[k]?'checked':''}></label>`;
+ return `<div class="card"><h3>Game mode</h3><div class="seg">
+  ${Object.keys(MODES).map(k=>`<button class="${G.mode===k?'on':''}" data-act="mode" data-m="${k}">${ic(MODES[k].icon)}${MODES[k].label}</button>`).join('')}</div>
+  <p class="tiny">Switching mode clears dealt roles (your player list stays).</p></div>
+ <div class="card"><h3>Theme</h3><div class="seg" style="grid-template-columns:repeat(3,1fr)">
+  ${['black','dark','light'].map(t=>`<button class="${ST.theme===t?'on':''}" data-act="theme" data-t="${t}" style="font-size:12px;padding:10px">${t[0].toUpperCase()+t.slice(1)}</button>`).join('')}</div>
+  <h3 style="margin-top:14px">Accent color</h3><div class="dots">${cols.map(c=>`<button class="dot" aria-label="Accent ${c}" data-act="accent" data-c="${c}" style="background:${c};border-color:${ST.accent===c?'var(--fg)':'transparent'}"></button>`).join('')}</div></div>
+ <div class="card"><h3>Gameplay</h3>
+  ${sw('scripts','Show narration scripts','"Seer, open your eyes…" text for each step')}
+  ${sw('callDead','Call roles even if they are all out','Keeps the night length the same so nobody can tell')}
+  ${sw('revealDeath','Reveal roles of eliminated players','Shown in the roster and the dawn announcement')}</div>
+ <div class="card"><h3>Google Sheets</h3>
+  <p class="tiny">Paste your Apps Script web app link. Each game gets its own tab (named by mode and date); sending again updates that tab.</p>
+  <input class="inp" data-str="sheetUrl" value="${esc(ST.sheetUrl)}" placeholder="https://script.google.com/macros/s/…/exec" inputmode="url" autocomplete="off" autocapitalize="off" aria-label="Google Apps Script web app link">
+  <details style="margin-top:10px"><summary>How to set it up</summary>
+   <ol class="steps"><li>Open a new Google Sheet, then Extensions → Apps Script.</li><li>Delete what is there, paste the script below, and save.</li><li>Deploy → New deployment → Web app. Execute as: Me. Who has access: Anyone. Deploy and allow access.</li><li>Copy the Web app URL (ends in /exec) into the box above.</li></ol>
+   <div class="cmd">${esc(APPS_SCRIPT)}</div>
+   <div style="margin-top:8px"><button class="btn" data-act="copyScript">${ic('copy')}Copy script</button></div>
+   <p class="tiny">Keep the link private: anyone who has it can write to that sheet.</p></details></div>
+ <div class="card"><h3>Install</h3>${standalone()?'<p class="tiny">Running as an installed app.</p>':installEvt?`<button class="btn acc" data-act="install">${ic('install')}Install on this device</button>`:'<p class="tiny">To install, open your browser menu and choose “Add to Home screen” or “Install app”.</p>'}<p class="tiny" style="margin-top:8px">Works offline after the first load.</p></div>
+ <div class="card"><h3>Game</h3><div class="flex wrap"><button class="btn" data-act="newGame">${ic('rotate-ccw')}Reset game (keep players)</button><button class="btn red" data-act="wipe">${ic('trash-2')}Erase everything</button></div></div>
+ <div class="card tiny" style="text-align:center">Everything stays on this device. Designed by REAPER-357</div>`;
+}
+
+function renderOverlay(){
+ const o=$('#overlay');
+ if(!ui.reveal){o.innerHTML='';return}
+ const i=ui.reveal.i,p=G.players[i];
+ if(!p){ui.reveal=null;o.innerHTML='';return}
+ const r=M().roles[p.role];
+ if(!ui.reveal.shown){
+  o.innerHTML=`<div class="ov"><div class="tiny">Player ${i+1} of ${G.players.length}</div><h1>Pass to<br>${esc(p.name)}</h1><p class="tiny">Make sure nobody else is looking.</p>
+   <button class="btn acc lg" data-act="showMine">${ic('eye')}Show my role</button><button class="btn" data-act="closeReveal">Cancel</button></div>`;
+ }else{
+  const last=i>=G.players.length-1;
+  o.innerHTML=`<div class="ov"><div class="rolecard"><div class="tiny">${esc(p.name)}, you are the</div>${ic(r.ic,'huge')}<h1 style="margin:10px 0">${r.n}</h1><p class="tiny" style="font-size:13px">${r.d}</p></div>
+   <button class="btn acc lg" data-act="nextReveal">${ic('eye-off')}${last?'Hide &amp; finish':'Hide &amp; pass on'}</button></div>`;
+ }
+}
+
+/* ============ Events ============ */
+const A={
+ tab:d=>{tab=d.t;render();window.scrollTo(0,0)},
+ addPlayer:()=>{const v=$('#newName').value.trim();if(!v)return;upd(()=>{G.players.push({id:uid(),name:v,role:null,alive:true});resetGameState()});$('#newName').focus()},
+ pasteAdd:()=>{const names=$('#pasteBox').value.split(/\r?\n/).map(s=>s.trim()).filter(Boolean);if(!names.length)return;upd(()=>{G.players.push(...names.map(n=>({id:uid(),name:n,role:null,alive:true})));resetGameState()});toast(`Added ${names.length}`)},
+ rename:d=>{const p=P(d.id);const v=prompt('Rename player',p.name);if(v&&v.trim())upd(()=>p.name=v.trim())},
+ delPlayer:d=>upd(()=>{G.players=G.players.filter(p=>p.id!==d.id);resetGameState()}),
+ clearPlayers:()=>{if(confirm('Remove all players?'))upd(()=>{G.players=[];resetGameState()})},
+ saveRoster:()=>{const k=$('#rosterName').value.trim();if(!k||!G.players.length){toast('Enter a class name and add players first.');return}upd(()=>rosters[k]=G.players.map(p=>p.name));toast('Class saved')},
+ loadRoster:d=>{if(G.players.length&&!confirm('Replace the current players?'))return;upd(()=>setPlayers(rosters[d.k]))},
+ delRoster:d=>{if(confirm(`Delete saved class "${d.k}"?`))upd(()=>delete rosters[d.k])},
+ cnt:d=>upd(()=>{const c=G.counts[G.mode]=Object.assign({},getCounts());c[d.k]=Math.max(0,(c[d.k]||0)+(+d.d));G.dealt=false;resetGameState()}),
+ autoRoles:()=>upd(()=>{G.counts[G.mode]=null;resetGameState()}),
+ deal,
+ toggleShow:()=>upd(()=>ui.showRoles=!ui.showRoles),
+ reveal:()=>{ui.reveal={i:0,shown:false};renderOverlay()},
+ showMine:()=>{ui.reveal.shown=true;renderOverlay()},
+ nextReveal:()=>{ui.reveal.i++;ui.reveal.shown=false;if(ui.reveal.i>=G.players.length){ui.reveal=null;toast('All roles revealed')}renderOverlay()},
+ closeReveal:()=>{ui.reveal=null;renderOverlay()},
+ startNight:()=>upd(startNight),
+ next:()=>upd(()=>{if(G.step>=G.steps.length-1)computeDawn();else G.step++;window.scrollTo(0,0)}),
+ back:()=>upd(()=>{if(G.step>0)G.step--;window.scrollTo(0,0)}),
+ pick:d=>upd(()=>{
+  const k=d.key,max=+d.max;
+  if(max>1){const a=G.night[k]=[].concat(G.night[k]||[]);const i=a.indexOf(d.id);if(i>-1)a.splice(i,1);else if(a.length<max)a.push(d.id);
+   if(k==='lovers'){G.lovers=a.length===2?[...a]:[];if(G.lovers.length===2)logAdd(`Lovers: ${P(a[0]).name} & ${P(a[1]).name}`)}}
+  else G.night[k]=G.night[k]===d.id?null:d.id;
+ }),
+ witchHeal:()=>upd(()=>G.night.heal=!G.night.heal),
+ dawnToggle:d=>upd(()=>{const a=G.dawn.ids,i=a.indexOf(d.id);if(i>-1)a.splice(i,1);else a.push(d.id)}),
+ announce:()=>upd(announce),
+ toggleAlive:d=>upd(()=>{const p=P(d.id);if(p.alive)kill(p.id,G.phase==='day'?'voted out':'');else{p.alive=true;logAdd(`${p.name} is back in`)}}),
+ hunterDone:d=>upd(()=>P(d.id).hd=true),
+ newGame:()=>{if(!G.dealt||confirm('Reset the game? Roles will be cleared so you can deal again.'))upd(()=>{resetGameState()})},
+ mode:d=>{if(d.m===G.mode)return;if(G.dealt&&!confirm('Switching mode clears the dealt roles. Continue?'))return;upd(()=>{G.mode=d.m;resetGameState()})},
+ sendSheets:sendToSheets,shareCSV,
+ copySheet:async()=>{if(!G.dealt)return;toast(await copyText(toTSV())?'Copied. Paste into a Google Sheet (Ctrl+V).':'Could not copy on this device.')},
+ copyScript:async()=>toast(await copyText(APPS_SCRIPT)?'Script copied':'Could not copy on this device.'),
+ install:async()=>{if(!installEvt)return;installEvt.prompt();try{await installEvt.userChoice}catch(e){}installEvt=null;render()},
+ theme:d=>upd(()=>ST.theme=d.t),
+ accent:d=>upd(()=>ST.accent=d.c),
+ wipe:()=>{if(confirm('Erase players, saved classes and settings?')){['fmm_game','fmm_settings','fmm_rosters'].forEach(k=>localStorage.removeItem(k));location.reload()}}
+};
+document.addEventListener('click',e=>{const el=e.target.closest('[data-act]');if(!el||el.tagName==='INPUT')return;const f=A[el.dataset.act];if(f)f(el.dataset)});
+document.addEventListener('change',e=>{
+ const t=e.target;
+ if(t.id==='fileIn'&&t.files[0]){importFile(t.files[0]);t.value=''}
+ else if(t.dataset.set)upd(()=>ST[t.dataset.set]=t.checked);
+ else if(t.dataset.str){const v=t.value.trim();upd(()=>ST[t.dataset.str]=v);if(t.dataset.str==='sheetUrl')toast(v?'Link saved':'Link cleared')}
+ else if(t.dataset.sel)upd(()=>{P(t.dataset.sel).role=t.value});
+});
+document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id==='newName')A.addPlayer()});
+
+function standalone(){return !!((window.matchMedia&&matchMedia('(display-mode: standalone)').matches)||navigator.standalone)}
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();installEvt=e;if(tab==='settings')render()});
+window.addEventListener('appinstalled',()=>{installEvt=null;toast('Installed');if(tab==='settings')render()});
+if('serviceWorker' in navigator&&location.protocol!=='file:'){
+ window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
+}
+
+render();
+</script>
+</body>
+</html>
